@@ -115,20 +115,44 @@ export function guardianSvg(opts: GuardianOptions = {}, size = 120) {
 }
 
 /** Simplified head with sprout and one pixel: legible down to 16 px. */
-export function markMarkup({ background = true } = {}) {
-  const bg = background ? `<rect width="64" height="64" rx="15" fill="${TERRA.folha}"/>` : "";
-  const body = background ? TERRA.papel : TERRA.floresta;
-  const eye = background ? TERRA.folha : TERRA.papel;
-  return `${bg}
-  <path d="M32 21 C 32 16, 33.5 12, 36 9" fill="none" stroke="${TERRA.broto}" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M36 9 C 42 7.6, 45 12, 40.5 15.6 C 37.6 15, 35.4 12.6, 36 9 Z" fill="${TERRA.broto}"/>
-  <path d="M15 33 L14 13 L27 23 Z M49 33 L50 13 L37 23 Z" fill="${body}" stroke="${body}" stroke-width="2.4" stroke-linejoin="round"/>
-  <ellipse cx="32" cy="37" rx="18" ry="15.5" fill="${body}"/>
-  <circle cx="25.5" cy="36.5" r="3.6" fill="${eye}"/><circle cx="38.5" cy="36.5" r="3.6" fill="${eye}"/>
-  <path d="M30 43 L34 43 L32 45.4 Z" fill="${TERRA.nose}"/>
-  <rect x="52" y="47" width="4.5" height="4.5" fill="${TERRA.broto}"/><rect x="56.5" y="42.5" width="3" height="3" fill="${TERRA.musgo}"/>`;
+export interface MarkOptions {
+  /** Night-green tile with the ridge. Off: head and sprout only, on a ground you supply. */
+  background?: boolean;
+  /** Head colour when there is no tile. */
+  ink?: string;
+  /** Tile corner radius; 0 for full-bleed platform icons. */
+  radius?: number;
+  /** Unique clip id when several marks share one document. */
+  id?: string;
 }
 
-export function markSvg(opts: { background?: boolean } = {}, size = 64) {
+/**
+ * The mark: the guardian's head with a two-leaf sprout, rising over a green
+ * ridge on a night-green tile. Round eyes with a catchlight keep it friendly
+ * and legible down to 16 px.
+ */
+export function markMarkup({ background = true, ink, radius = 15, id = "tm" }: MarkOptions = {}) {
+  const head = ink ?? (background ? TERRA.papel : TERRA.floresta);
+  const eye = head === TERRA.papel ? TERRA.floresta : TERRA.papel;
+  const figure = `
+  <path d="M32 24 V15" stroke="${TERRA.broto}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 15.5 C33 9.5 38.5 7 43.5 8.5 C41.5 14 36.5 17 32 15.5Z" fill="${TERRA.broto}"/>
+  <path d="M32 17.5 C31 12.5 26 10.5 21.5 12 C23.5 16.5 28 18.8 32 17.5Z" fill="${TERRA.broto}"/>
+  <path d="M15.5 34 L14.5 14.5 L27 23.5 Z M48.5 34 L49.5 14.5 L37 23.5 Z" fill="${head}" stroke="${head}" stroke-width="2.6" stroke-linejoin="round"/>
+  <ellipse cx="32" cy="37.5" rx="18" ry="15.5" fill="${head}"/>
+  <circle cx="25.4" cy="37" r="3.5" fill="${eye}"/><circle cx="38.6" cy="37" r="3.5" fill="${eye}"/>
+  <circle cx="26.5" cy="35.8" r="1.05" fill="${head}"/><circle cx="39.7" cy="35.8" r="1.05" fill="${head}"/>
+  <path d="M30.2 42.6 L33.8 42.6 L32 44.8 Z" fill="${TERRA.nose}" stroke="${TERRA.nose}" stroke-width=".8" stroke-linejoin="round"/>`;
+  if (!background) return figure;
+  return `<defs><clipPath id="${id}"><rect width="64" height="64" rx="${radius}"/></clipPath></defs>
+  <g clip-path="url(#${id})">
+  <rect width="64" height="64" fill="${TERRA.floresta}"/>
+  <circle cx="32" cy="34" r="25" fill="${TERRA.floresta2}" opacity=".45"/>${figure}
+  <path d="M-2 57 C9 51 17 52.5 25 55.5 C35 50 47 48 66 54 V66 H-2Z" fill="${TERRA.brotoDark}"/>
+  <path d="M-2 61 C12 56.5 23 57.5 33 60 C43 57 54 57 66 59 V66 H-2Z" fill="${TERRA.broto}"/>
+  </g>`;
+}
+
+export function markSvg(opts: MarkOptions = {}, size = 64) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${markMarkup(opts)}</svg>`;
 }

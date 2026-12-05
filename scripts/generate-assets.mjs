@@ -86,7 +86,7 @@ function ogHtml({ eyebrow, title, tagline, tint = TERRA.folha, mood = "idle", ph
   .r .cat{position:relative;margin-bottom:-6px}
   .px{position:absolute;width:22px;height:22px;background:${TERRA.broto}}
   </style></head><body><div class="l">
-  <div class="word">${markSvg({}, 46)}gatoterra.</div>
+  <div class="word">${markSvg({}, 46)}<span>gato<span style="color:${TERRA.folha}">terra</span></span></div>
   <div class="eye">${esc(eyebrow)}</div>
   <h1>${esc(title)}</h1>
   ${tagline ? `<p class="t">${esc(tagline)}</p>` : ""}
@@ -112,11 +112,12 @@ if (!only || only === "icons") {
   const fav = [];
   for (const size of [16, 32, 48]) fav.push({ size, data: await renderSvg(page, markSvg({}, size), size) });
   await save(out("src/app/favicon.ico"), ico(fav));
-  await save(out("src/app/apple-icon.png"), await renderSvg(page, markSvg({}, 180).replace('rx="15"', 'rx="0"'), 180));
+  await save(out("src/app/apple-icon.png"), await renderSvg(page, markSvg({ radius: 0 }, 180), 180));
   await save(out("public/icons/icon-192.png"), await renderSvg(page, markSvg({}, 192), 192));
   await save(out("public/icons/icon-512.png"), await renderSvg(page, markSvg({}, 512), 512));
-  const inner = markSvg({ background: false }, 64).replace(/^<svg[^>]*>|<\/svg>$/g, "");
-  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="${TERRA.papel}"/><g transform="translate(6.4 6.4) scale(.8)">${inner}</g></svg>`;
+  // Maskable: full-bleed tile; the head shrinks into the 80% safe zone.
+  const head = markSvg({ background: false, ink: TERRA.papel }, 64).replace(/^<svg[^>]*>|<\/svg>$/g, "");
+  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="${TERRA.floresta}"/><path d="M0 52 C11 47 18 48.5 25 51 C35 46.5 47 45 64 50 V64 H0Z" fill="${TERRA.brotoDark}"/><path d="M0 56 C12 52 23 53 33 55.5 C43 52.5 54 52.5 64 54.5 V64 H0Z" fill="${TERRA.broto}"/><g transform="translate(9.6 6) scale(.7)">${head}</g></svg>`;
   await save(out("public/icons/maskable-512.png"), await renderSvg(page, maskable, 512));
 }
 

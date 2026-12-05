@@ -5,23 +5,15 @@ import { SITE } from "@/lib/site";
 
 /** The Gatolab triad: three independent products, linked, never sharing a session. */
 const TRIAD = [
-  { name: "Gatélite", verb: "Observar", url: "https://gatelite.vercel.app", color: "#d0601a", glyph: ["..##..", ".#..#.", "#.##.#", "#.##.#", ".#..#.", "..##.."] },
-  { name: "Gatlas", verb: "Descobrir", url: "https://gatlas-explorer.vercel.app", color: "#2554d0", glyph: ["..#...", ".###..", "#####.", "..#...", "..#...", "..#..."] },
-  { name: "Gatoterra", verb: "Preservar", url: "/", color: "#365b3e", glyph: ["...##.", "..###.", "##.#..", ".###..", "..#...", ".###.."] },
+  { name: "Gatélite", verb: "Observar", url: "https://gatelite.vercel.app", mark: "/brand/gatolab/gatelite.svg" },
+  { name: "Gatlas", verb: "Descobrir", url: "https://gatlas-explorer.vercel.app", mark: "/brand/gatolab/gatlas.svg" },
+  { name: "Gatoterra", verb: "Preservar", url: "/", mark: "/brand/gatoterra-mark.svg" },
 ] as const;
-
-function Glyph({ rows, color }: { rows: readonly string[]; color: string }) {
-  return (
-    <svg viewBox="0 0 6 6" className="size-6 shrink-0" aria-hidden shapeRendering="crispEdges">
-      {rows.flatMap((r, y) => [...r].map((c, x) => (c === "#" ? <rect key={`${x}${y}`} x={x} y={y} width={1} height={1} fill={color} /> : null)))}
-    </svg>
-  );
-}
 
 function Triad() {
   return (
-    <section aria-labelledby="gatolab" className="flex flex-col gap-4 border-y border-[#d5d9c6] py-5 lg:flex-row lg:items-center lg:justify-between">
-      <h2 id="gatolab" className="text-sm text-[#596a54]">
+    <section aria-labelledby="rodape-gatolab" className="flex flex-col gap-4 border-y border-[#d5d9c6] py-5 lg:flex-row lg:items-center lg:justify-between">
+      <h2 id="rodape-gatolab" className="text-sm text-[#596a54]">
         Parte do{" "}
         <a href={SITE.lab.url} target="_blank" rel="noopener noreferrer" className="link font-bold text-floresta">
           Gatolab
@@ -36,7 +28,8 @@ function Triad() {
               {...(p.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : { "aria-current": "page" as const })}
               className="group flex items-center gap-2.5"
             >
-              <Glyph rows={p.glyph} color={p.color} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG marks */}
+              <img src={p.mark} alt="" width={32} height={32} className="size-8 shrink-0 rounded-[9px] transition-transform duration-300 group-hover:-rotate-6" />
               <span className="leading-tight">
                 <span className="block font-serif text-lg text-floresta group-hover:underline">{p.name}</span>
                 <span className="meta block text-[0.62rem] text-[#596a54]">{p.verb}</span>
@@ -58,7 +51,8 @@ export function SiteFooter() {
   return (
     <div className="mx-2 mt-3 mb-2 overflow-hidden rounded-[1.75rem] sm:mx-3.5 sm:mb-3.5 sm:rounded-[2.25rem]">
       <RidgelineDitherFooter
-        name="gatoterra."
+        name="gatoterra"
+        nameNode={<>gato<span style={{ color: "var(--color-folha)" }}>terra</span></>}
         logo={<TerraMark className="size-9" />}
         tagline="A Terra tem memória. Fogo, florestas, ar e vida no Brasil, com a fonte de cada número à vista."
         columns={[

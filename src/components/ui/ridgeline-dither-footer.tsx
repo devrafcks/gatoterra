@@ -52,6 +52,8 @@ export interface RidgelineSocial {
 
 export interface RidgelineDitherFooterProps {
   name?: string
+  /** Rendered brand name; defaults to `name`. */
+  nameNode?: React.ReactNode
   brandHref?: string
   logo?: React.ReactNode
   tagline?: string
@@ -353,6 +355,7 @@ const RDF_CSS = `
 
 export default function RidgelineDitherFooter({
   name = "Gatoterra",
+  nameNode,
   brandHref = "/",
   logo,
   tagline,
@@ -749,7 +752,7 @@ export default function RidgelineDitherFooter({
           <div className="rdf-brand">
             <a className="rdf-logo rdf-r" style={{ "--d": 140 } as React.CSSProperties} href={brandHref}>
               {logo ?? <RidgeMark />}
-              <span>{name}</span>
+              <span>{nameNode ?? name}</span>
             </a>
             {tagline ? (
               <p className="rdf-tag rdf-r" style={{ "--d": 230 } as React.CSSProperties}>

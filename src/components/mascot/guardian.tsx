@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 import { guardianMarkup, markMarkup, type GuardianMood } from "./sprite";
 
@@ -25,5 +26,6 @@ export function Guardian({ mood = "idle", outline, pixels = true, label, classNa
 }
 
 export function TerraMark({ className, background = true }: { className?: string; background?: boolean }) {
-  return <svg viewBox="0 0 64 64" aria-hidden className={className} dangerouslySetInnerHTML={{ __html: markMarkup({ background }) }} />;
+  const id = `tm${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  return <svg viewBox="0 0 64 64" aria-hidden className={className} dangerouslySetInnerHTML={{ __html: markMarkup({ background, id }) }} />;
 }

@@ -7,7 +7,7 @@ export function Wordmark({ className, onDark }: { className?: string; onDark?: b
     <Link href="/" aria-label="Gatoterra, página inicial" className={cn("group inline-flex items-center gap-2 rounded-lg outline-offset-4", className)}>
       <TerraMark className="size-8 shrink-0 transition-transform duration-500 ease-(--ease-out-expo) group-hover:-rotate-6" />
       <span className={cn("display text-[1.85rem] leading-none", onDark ? "text-papel" : "text-floresta")}>
-        gatoterra<span className={onDark ? "text-broto" : "text-folha"}>.</span>
+        gato<span className={onDark ? "text-broto" : "text-folha"}>terra</span>
       </span>
     </Link>
   );
