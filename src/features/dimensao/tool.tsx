@@ -61,9 +61,9 @@ export function DimensionTool() {
 
   return (
     <div className="mx-auto mt-10 max-w-[88rem] px-4 sm:px-6">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="panel p-5 sm:p-6">
-          <fieldset>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="panel min-w-0 p-5 sm:p-6">
+          <fieldset className="min-w-0">
             <legend className="meta text-muted-foreground">Escolha uma área</legend>
             <div className="mt-3 grid gap-2">
               {PRESETS.map((p) => (
@@ -74,8 +74,8 @@ export function DimensionTool() {
                   onClick={() => set({ p: p.id, ha: null })}
                   className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 text-left hover:border-musgo aria-pressed:border-folha aria-pressed:ring-1 aria-pressed:ring-folha"
                 >
-                  <span>{p.label}</span>
-                  <span className="font-mono text-sm tabular text-muted-foreground">{fmt(p.ha)} ha</span>
+                  <span className="min-w-0">{p.label}</span>
+                  <span className="shrink-0 font-mono text-sm tabular text-muted-foreground">{fmt(p.ha)} ha</span>
                 </button>
               ))}
             </div>
@@ -113,7 +113,7 @@ export function DimensionTool() {
           </div>
         </div>
 
-        <div className="panel flex flex-col p-5 sm:p-6">
+        <div className="panel flex min-w-0 flex-col p-5 sm:p-6">
           {ha === null ? (
             <Notice kind="info">Escolha uma área ou digite um valor para ver o tamanho.</Notice>
           ) : (

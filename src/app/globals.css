@@ -264,17 +264,22 @@
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    height: 2.875rem;
+    min-height: 2.875rem;
+    max-width: 100%;
+    padding-block: 0.55rem;
+    text-align: center;
     padding-inline: 1.25rem;
     border-radius: 999px;
     font-weight: 500;
     font-size: 0.95rem;
-    white-space: nowrap;
     transition:
       background-color 0.2s,
       color 0.2s,
       transform 0.2s var(--ease-out-quart),
       box-shadow 0.2s;
+  }
+  .btn svg {
+    flex-shrink: 0;
   }
   .btn:active {
     transform: translateY(1px);

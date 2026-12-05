@@ -42,10 +42,10 @@ export default function Page() {
         </nav>
       </PageIntro>
 
-      <ol className="mx-auto mt-14 grid max-w-[88rem] gap-24 px-4 sm:px-6">
+      <ol className="mx-auto mt-14 grid max-w-[88rem] grid-cols-1 gap-24 px-4 sm:px-6">
         {PAIRS.map((p, i) => (
-          <li key={p.slug} id={p.slug} className="scroll-mt-28">
-            <article aria-labelledby={`${p.slug}-t`} className="grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start">
+          <li key={p.slug} id={p.slug} className="min-w-0 scroll-mt-28">
+            <article aria-labelledby={`${p.slug}-t`} className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:items-start">
               <BeforeAfter pair={p} priority={i === 0} className={i % 2 ? "lg:order-2" : ""} />
               <div className="lg:sticky lg:top-28">
                 <p className="meta text-folha">

@@ -38,12 +38,16 @@ export default function Page() {
       <Section id="gatolab" kicker="Parte do Gatolab" title="Um universo de ciência aberta">
         <ul className="grid gap-4 md:grid-cols-3">
           {[
-            ["Gatélite", "Observe", "https://gatelite.vercel.app", "A Terra de hoje, vista de cima."],
-            ["Gatlas", "Descubra", "https://gatlas-explorer.vercel.app", "Um pequeno explorador em um mundo infinito."],
-            ["Gatoterra", "Preserve", "/", "A natureza que ainda dá tempo de proteger."],
-          ].map(([n, v, u, d]) => (
+            ["Gatélite", "Observe", "https://gatelite.vercel.app", "A Terra de hoje, vista de cima.", "/brand/gatolab/gatelite.svg"],
+            ["Gatlas", "Descubra", "https://gatlas-explorer.vercel.app", "Um pequeno explorador em um mundo infinito.", "/brand/gatolab/gatlas.svg"],
+            ["Gatoterra", "Preserve", "/", "A natureza que ainda dá tempo de proteger.", "/brand/gatoterra-mark.svg"],
+          ].map(([n, v, u, d, mark]) => (
             <li key={n} className={n === "Gatoterra" ? "forest rounded-xl p-6" : "panel p-6"}>
-              <p className={`meta ${n === "Gatoterra" ? "text-broto" : "text-folha"}`}>{v}</p>
+              <div className="flex items-center justify-between gap-3">
+                <p className={`meta ${n === "Gatoterra" ? "text-broto" : "text-folha"}`}>{v}</p>
+                {/* eslint-disable-next-line @next/next/no-img-element -- static SVG marks */}
+                <img src={mark} alt="" width={44} height={44} className="size-11 rounded-xl shadow-sm" />
+              </div>
               <p className={`mt-2 font-serif text-4xl ${n === "Gatoterra" ? "text-papel" : ""}`}>{n}</p>
               <p className={`mt-2 ${n === "Gatoterra" ? "text-papel/80" : "text-muted-foreground"}`}>{d}</p>
               {u !== "/" && (
