@@ -107,7 +107,7 @@ export default function ScrollExpandMedia({
         return;
       }
       e.preventDefault();
-      step(e.deltaY * 0.0009);
+      step(e.deltaY * 0.0016);
     };
     const onTouchStart = (e: TouchEvent) => {
       touchY.current = e.touches[0].clientY;
@@ -124,7 +124,7 @@ export default function ScrollExpandMedia({
         return;
       }
       e.preventDefault();
-      step(d * (d < 0 ? 0.008 : 0.005));
+      step(d * (d < 0 ? 0.01 : 0.008));
       touchY.current = y;
     };
     const onTouchEnd = () => {
@@ -163,24 +163,27 @@ export default function ScrollExpandMedia({
     };
   }, []);
 
-  const w = 320 + progress * (mobile ? 650 : 1250);
-  const h = 420 + progress * (mobile ? 200 : 400);
-  const drift = progress * (mobile ? 180 : 150);
+  // The window grows from a small card to the whole opening, edge to edge.
+  const ease = 1 - Math.pow(1 - progress, 2);
+  const w = `calc(${mobile ? 260 : 320}px + (100% - ${mobile ? 260 : 320}px) * ${ease})`;
+  const h = `calc(${mobile ? 340 : 420}px + (100% - ${mobile ? 340 : 420}px) * ${ease})`;
+  const radius = 22 * (1 - ease);
+  // The headline parts quickly, in the first third of the scroll.
+  const drift = Math.min(progress * 3, 1) * (mobile ? 120 : 100);
   const showContent = expanded;
 
   return (
     <div className="overflow-x-hidden rounded-[inherit]">
-      <section aria-labelledby="hero" className="relative flex min-h-[calc(100dvh-5.5rem)] flex-col items-center overflow-hidden rounded-[inherit]">
+      <section aria-labelledby="hero" className="relative isolate flex min-h-[calc(100dvh-5.5rem)] flex-col items-center overflow-hidden rounded-[inherit] bg-floresta-2">
         <motion.div className="absolute inset-0 z-0" initial={{ opacity: 0 }} animate={{ opacity: 1 - progress }} transition={{ duration: 0.1 }}>
           <Image src={bgImageSrc} alt="" fill priority sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_22_14/0.35),rgb(10_22_14/0.15)_45%,rgb(10_22_14/0.55))]" />
         </motion.div>
-        <div className="absolute inset-0 -z-10 bg-floresta-2" />
-
+        
         <div className="relative z-10 flex h-[calc(100dvh-5.5rem)] w-full flex-col items-center justify-center">
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.4rem]"
-            style={{ width: `${w}px`, height: `${h}px`, maxWidth: "96%", maxHeight: "88%", boxShadow: "0 30px 80px -20px rgb(5 14 8 / 0.55)" }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+            style={{ width: w, height: h, borderRadius: radius, boxShadow: progress < 1 ? "0 30px 80px -20px rgb(5 14 8 / 0.55)" : "none" }}
           >
             {mediaType === "video" ? (
               <video
@@ -199,7 +202,7 @@ export default function ScrollExpandMedia({
             ) : (
               <Image src={mediaSrc} alt="" fill sizes="100vw" className="object-cover" />
             )}
-            <motion.div className="absolute inset-0 bg-floresta-2" initial={{ opacity: 0.5 }} animate={{ opacity: 0.45 - progress * 0.2 }} transition={{ duration: 0.2 }} />
+            <motion.div className="absolute inset-0 bg-floresta-2" initial={{ opacity: 0.5 }} animate={{ opacity: 0.4 - progress * 0.3 }} transition={{ duration: 0.2 }} />
             {overlay && (
               <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: showContent ? 1 : 0 }} transition={{ duration: 0.6 }} aria-hidden={!showContent}>
                 {overlay}

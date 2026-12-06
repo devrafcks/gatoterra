@@ -27,28 +27,9 @@ export default function Home() {
         mediaSrc="/media/video/floresta.mp4"
         posterSrc="/media/floresta/dossel.jpg"
         bgImageSrc="/media/floresta/vale-nevoa.jpg"
-        kicker="Observatório ambiental independente · dados abertos"
         titleStart="A Terra tem"
         titleEnd="memória."
         scrollHint="Role para abrir a floresta"
-        overlay={
-          <div className="flex size-full flex-col justify-end p-6 pb-24 text-papel sm:p-12 sm:pb-36">
-            <p className="max-w-xl text-lg leading-relaxed text-papel/95 sm:text-xl">
-              Leia as mudanças inscritas em cada paisagem: o fogo de hoje, a floresta de ontem e o que ainda podemos preservar, com as fontes à vista.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/territorios/meu-territorio/" className="btn-sun">
-                Explore seu território
-                <span className="btn-sun-dot">
-                  <ArrowRight className="size-4" aria-hidden />
-                </span>
-              </Link>
-              <Link href="/monitor/" className="btn-pill">
-                Abra o observatório
-              </Link>
-            </div>
-          </div>
-        }
       />
 
       {/* A paper panel rises over the forest: the search and the measured numbers. */}
