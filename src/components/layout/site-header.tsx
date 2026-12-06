@@ -58,7 +58,7 @@ export function SiteHeader() {
               <NavigationMenuItem key={d.slug}>
                 <NavigationMenuTrigger
                   className={cn(
-                    "h-9 rounded-full bg-transparent px-3.5 text-[0.95rem] font-medium text-papel/85 hover:bg-white/10 hover:text-papel focus:bg-white/10 focus:text-papel data-popup-open:bg-white/10 data-popup-open:text-papel data-open:bg-white/10 data-open:text-papel",
+                    "h-9 rounded-full bg-transparent px-3.5 text-[0.95rem] font-medium text-papel/85 hover:bg-white/10 hover:text-papel focus:bg-white/10 focus:text-papel data-popup-open:bg-white/12 data-popup-open:text-papel data-popup-open:hover:bg-white/15 data-open:bg-white/12 data-open:text-papel data-open:hover:bg-white/15 data-open:focus:bg-white/15",
                     active === d.slug && "text-papel underline decoration-broto decoration-2 underline-offset-[9px]",
                   )}
                 >
