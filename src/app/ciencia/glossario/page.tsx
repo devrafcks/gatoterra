@@ -29,7 +29,7 @@ export default function Page() {
       >
         <nav aria-label="Termos" className="mt-8 flex flex-wrap gap-2">
           {terms.map((t) => (
-            <a key={t.slug} href={`#${t.slug}`} className="rounded-full border border-border bg-card px-3 py-1.5 text-sm hover:border-musgo">
+            <a key={t.slug} href={`#${t.slug}`} className="rounded-full border border-papel/30 bg-white/10 px-3.5 py-1.5 text-sm text-papel backdrop-blur-sm transition-colors hover:bg-papel hover:text-floresta">
               {t.term}
             </a>
           ))}

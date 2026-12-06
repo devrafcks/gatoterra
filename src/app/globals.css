@@ -173,6 +173,11 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  /* A gap in the data: hatched, never drawn as zero. */
+  .hatch {
+    background: repeating-linear-gradient(135deg, color-mix(in srgb, currentColor 28%, transparent) 0 1.5px, transparent 1.5px 5px);
+    color: var(--cinza);
+  }
   /* Arimo, regular and tightly tracked: the voice of every headline. */
   .display {
     font-family: var(--font-display);

@@ -102,11 +102,29 @@ export interface FocosResult {
 const cache = new Map<string, { at: number; focos: Focus[] }>();
 const TTL = 10 * 60 * 1000;
 
-async function readDay(d: Date, signal?: AbortSignal): Promise<Focus[] | null> {
+const inflight = new Map<string, Promise<Focus[] | null>>();
+
+/** One download per file at a time; callers that abort only stop waiting. */
+function readDay(d: Date, signal?: AbortSignal): Promise<Focus[] | null> {
   const url = dailyUrl(d);
   const hit = cache.get(url);
-  if (hit && Date.now() - hit.at < TTL) return hit.focos;
-  const res = await fetch(url, { signal });
+  if (hit && Date.now() - hit.at < TTL) return Promise.resolve(hit.focos);
+  let p = inflight.get(url);
+  if (!p) {
+    p = fetchDay(url).finally(() => inflight.delete(url));
+    inflight.set(url, p);
+  }
+  if (!signal) return p;
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(new DOMException("Aborted", "AbortError"));
+    if (signal.aborted) return abort();
+    signal.addEventListener("abort", abort, { once: true });
+    p.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort));
+  });
+}
+
+async function fetchDay(url: string): Promise<Focus[] | null> {
+  const res = await fetch(url);
   if (res.status === 404) return null;
   if (!res.ok) throw new SourceError("network", `INPE respondeu ${res.status}`, res.status);
   const text = await res.text();

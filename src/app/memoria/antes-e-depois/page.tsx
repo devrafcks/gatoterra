@@ -34,7 +34,7 @@ export default function Page() {
       >
         <nav aria-label="Paisagens" className="mt-8 flex flex-wrap gap-2">
           {PAIRS.map((p, i) => (
-            <a key={p.slug} href={`#${p.slug}`} className="rounded-full border border-border bg-card px-3 py-1.5 text-sm hover:border-musgo">
+            <a key={p.slug} href={`#${p.slug}`} className="rounded-full border border-papel/30 bg-white/10 px-3.5 py-1.5 text-sm text-papel backdrop-blur-sm transition-colors hover:bg-papel hover:text-floresta">
               <span className="meta mr-1.5 text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               {p.title}
             </a>

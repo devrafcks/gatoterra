@@ -81,6 +81,16 @@ export const MODULES: Module[] = [
     keywords: ["fumaça", "pm2.5", "qualidade do ar", "vento", "particulas"],
   },
   {
+    slug: "panorama",
+    domain: "monitor",
+    title: "Panorama do Fogo",
+    tagline: "Duas semanas de focos em um painel: dias, estados, biomas e horários.",
+    line: "Cada número com a sua fonte, e lacuna nunca vira zero.",
+    href: "/monitor/panorama/",
+    status: "pronto",
+    keywords: ["painel", "dashboard", "queimadas", "estatisticas", "focos por estado"],
+  },
+  {
     slug: "alertas",
     domain: "monitor",
     title: "Alertas de desmatamento",
