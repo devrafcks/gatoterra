@@ -114,12 +114,13 @@ export function guardianSvg(opts: GuardianOptions = {}, size = 120) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="${size}" height="${size}">${guardianMarkup({ ...opts, still: true })}</svg>`;
 }
 
-/** Simplified head with sprout and one pixel: legible down to 16 px. */
 export interface MarkOptions {
-  /** Night-green tile with the ridge. Off: head and sprout only, on a ground you supply. */
+  /** Night-green rounded tile. Off: the figure alone, on a ground you supply. */
   background?: boolean;
-  /** Head colour when there is no tile. */
+  /** Figure colour. */
   ink?: string;
+  /** Colour cut out of the figure (eyes, contour lines): the ground behind it. */
+  cut?: string;
   /** Tile corner radius; 0 for full-bleed platform icons. */
   radius?: number;
   /** Unique clip id when several marks share one document. */
@@ -127,30 +128,37 @@ export interface MarkOptions {
 }
 
 /**
- * The mark: the guardian's head with a two-leaf sprout, rising over a green
- * ridge on a night-green tile. Round eyes with a catchlight keep it friendly
- * and legible down to 16 px.
+ * The Gatolab family mark, Gatoterra edition: a seated cat whose lower body is
+ * a small Earth drawn as terrain contour lines, with a sprout on its head.
+ * Gatélite fills the sphere with scan lines, Gatlas with a graticule.
+ * Drawn on a 120 grid and placed into the 64 tile.
  */
-export function markMarkup({ background = true, ink, radius = 15, id = "tm" }: MarkOptions = {}) {
-  const head = ink ?? (background ? TERRA.papel : TERRA.floresta);
-  const eye = head === TERRA.papel ? TERRA.floresta : TERRA.papel;
-  const figure = `
-  <path d="M32 24 V15" stroke="${TERRA.broto}" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M32 15.5 C33 9.5 38.5 7 43.5 8.5 C41.5 14 36.5 17 32 15.5Z" fill="${TERRA.broto}"/>
-  <path d="M32 17.5 C31 12.5 26 10.5 21.5 12 C23.5 16.5 28 18.8 32 17.5Z" fill="${TERRA.broto}"/>
-  <path d="M15.5 34 L14.5 14.5 L27 23.5 Z M48.5 34 L49.5 14.5 L37 23.5 Z" fill="${head}" stroke="${head}" stroke-width="2.6" stroke-linejoin="round"/>
-  <ellipse cx="32" cy="37.5" rx="18" ry="15.5" fill="${head}"/>
-  <circle cx="25.4" cy="37" r="3.5" fill="${eye}"/><circle cx="38.6" cy="37" r="3.5" fill="${eye}"/>
-  <circle cx="26.5" cy="35.8" r="1.05" fill="${head}"/><circle cx="39.7" cy="35.8" r="1.05" fill="${head}"/>
-  <path d="M30.2 42.6 L33.8 42.6 L32 44.8 Z" fill="${TERRA.nose}" stroke="${TERRA.nose}" stroke-width=".8" stroke-linejoin="round"/>`;
-  if (!background) return figure;
-  return `<defs><clipPath id="${id}"><rect width="64" height="64" rx="${radius}"/></clipPath></defs>
-  <g clip-path="url(#${id})">
-  <rect width="64" height="64" fill="${TERRA.floresta}"/>
-  <circle cx="32" cy="34" r="25" fill="${TERRA.floresta2}" opacity=".45"/>${figure}
-  <path d="M-2 57 C9 51 17 52.5 25 55.5 C35 50 47 48 66 54 V66 H-2Z" fill="${TERRA.brotoDark}"/>
-  <path d="M-2 61 C12 56.5 23 57.5 33 60 C43 57 54 57 66 59 V66 H-2Z" fill="${TERRA.broto}"/>
-  </g>`;
+export function markFigure({ ink = TERRA.floresta, cut = TERRA.papel, leaf = TERRA.brotoDark, id = "tm" } = {}) {
+  return `<defs><clipPath id="${id}s"><circle cx="60" cy="86" r="27"/></clipPath></defs>
+  <circle cx="60" cy="86" r="27" fill="${ink}"/>
+  <g clip-path="url(#${id}s)" fill="none" stroke="${cut}" stroke-width="2.6" stroke-linecap="round">
+    <path d="M28 71 C40 65 50 73 60 69 C70 65 80 71 92 67"/>
+    <path d="M28 80 C40 74 52 83 62 78 C72 73 82 80 92 76"/>
+    <path d="M28 89 C42 83 52 92 64 87 C74 83 84 89 92 86"/>
+    <path d="M28 98 C40 93 54 101 64 96 C76 91 84 98 92 95"/>
+    <path d="M28 107 C42 102 54 109 66 105 C76 101 84 106 92 104"/>
+  </g>
+  <path d="M46.5 28 L43.5 7.5 L57.5 18.5 Z M73.5 28 L76.5 7.5 L62.5 18.5 Z" fill="${ink}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="31" rx="14.5" ry="13" fill="${ink}"/>
+  <circle cx="54.2" cy="31" r="2.7" fill="${cut}"/><circle cx="65.8" cy="31" r="2.7" fill="${cut}"/>
+  <path d="M45.5 66 C44.5 53 50 46.5 60 46.5 C70 46.5 75.5 53 74.5 66 Z" fill="${ink}"/>
+  <path d="M84 101 C98 100 105 89 102 78 C100.5 71.5 93.5 71 94 77" fill="none" stroke="${ink}" stroke-width="5.4" stroke-linecap="round"/>
+  <path d="M60 18.5 V9" stroke="${leaf}" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M60 10 C61 4.5 66.5 2.2 71 3.6 C69 8.6 64.5 11.3 60 10Z" fill="${leaf}"/>
+  <path d="M60 12.2 C59 7.6 54 5.8 50 7.2 C51.8 11.3 56 13.4 60 12.2Z" fill="${leaf}"/>`;
+}
+
+export function markMarkup({ background = true, ink, cut, radius = 14, id = "tm" }: MarkOptions = {}) {
+  if (!background) {
+    return `<g transform="translate(3 3) scale(0.48)">${markFigure({ ink: ink ?? TERRA.floresta, cut: cut ?? TERRA.papel, id })}</g>`;
+  }
+  return `<rect width="64" height="64" rx="${radius}" fill="${TERRA.floresta}"/>
+  <g transform="translate(3 3) scale(0.48)">${markFigure({ ink: ink ?? TERRA.papel, cut: cut ?? TERRA.floresta, leaf: TERRA.broto, id })}</g>`;
 }
 
 export function markSvg(opts: MarkOptions = {}, size = 64) {

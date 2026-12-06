@@ -15,10 +15,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --font-serif: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-arimo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-arimo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--font-arimo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-arimo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: var(--font-instrument), Georgia, serif;
   --font-heading: var(--font-serif);
 
   --color-ring: var(--ring);
@@ -120,7 +121,8 @@
   h1,
   h2,
   h3 {
-    letter-spacing: -0.03em;
+    font-weight: 400;
+    letter-spacing: -0.035em;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -139,10 +141,18 @@
 }
 
 @layer utilities {
-  /* Headings and figures set in font-serif: Inter Tight, semibold, tightly tracked. */
+  /* Headings and figures set in font-serif: Arimo, regular, tightly tracked. */
   .font-serif {
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: -0.035em;
+  }
+  /* The accent word: Instrument Serif italic, a touch larger to sit on the grotesk's x-height. */
+  .accent {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-size: 1.08em;
   }
     .font-figure {
     font-weight: 300;
@@ -153,21 +163,22 @@
 @layer components {
   /* Mono metadata line: SOURCE · PERIOD · UNIT. */
   .meta {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.72rem;
+    font-weight: 700;
     line-height: 1.4;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
-  /* Inter Tight, bold and tightly tracked: the voice of every headline. */
+  /* Arimo, regular and tightly tracked: the voice of every headline. */
   .display {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: -0.045em;
-    line-height: 0.95;
+    line-height: 0.98;
   }
 
   /* The paper sheet every page lives on, laid over the forest frame. */

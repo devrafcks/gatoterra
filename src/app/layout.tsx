@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter_Tight, IBM_Plex_Mono } from "next/font/google";
+import { Arimo, Instrument_Serif } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -9,10 +9,10 @@ import { JsonLd } from "@/components/json-ld";
 import { SITE, absoluteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Inter Tight: one clean grotesk for headlines, figures and text; tight tracking on the big sizes.
-const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
-// Numbers and metadata: loaded on demand rather than preloaded.
-const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"], display: "swap", preload: false });
+// Arimo: a plain neo-grotesk for every word and number on the site.
+const arimo = Arimo({ variable: "--font-arimo", subsets: ["latin"], display: "swap" });
+// Instrument Serif italic: the one accent word inside a headline.
+const accent = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${interTight.variable} ${mono.variable} antialiased`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${arimo.variable} ${accent.variable} antialiased`}>
       <body>
         {/* The SeeB accessibility widget filters #seeb-content-wrapper. Rendering it here stops the widget from creating its own and moving React-owned nodes. */}
         <div id="seeb-content-wrapper" className="flex min-h-dvh flex-col">

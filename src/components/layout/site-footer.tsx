@@ -52,7 +52,7 @@ export function SiteFooter() {
     <div className="mx-2 mt-3 mb-2 overflow-hidden rounded-[1.75rem] sm:mx-3.5 sm:mb-3.5 sm:rounded-[2.25rem]">
       <RidgelineDitherFooter
         name="gatoterra"
-        nameNode={<>gato<span style={{ color: "var(--color-folha)" }}>terra</span></>}
+        nameNode={<>gato<span className="accent" style={{ color: "var(--color-folha)" }}>terra</span></>}
         logo={<TerraMark className="size-9" />}
         tagline="A Terra tem memória. Fogo, florestas, ar e vida no Brasil, com a fonte de cada número à vista."
         columns={[
@@ -92,8 +92,8 @@ export function SiteFooter() {
         ridges={6}
         maxWidth="88rem"
         height="720px"
-        fontFamily="var(--font-inter-tight), system-ui, sans-serif"
-        monoFamily="var(--font-plex-mono), ui-monospace, monospace"
+        fontFamily="var(--font-arimo), Helvetica, Arial, sans-serif"
+        monoFamily="var(--font-arimo), Helvetica, Arial, sans-serif"
       />
     </div>
   );

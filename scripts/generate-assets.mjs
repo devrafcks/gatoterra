@@ -15,14 +15,14 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { guardianSvg, markSvg, TERRA } from "../src/components/mascot/sprite.ts";
+import { guardianSvg, markFigure, markSvg, TERRA } from "../src/components/mascot/sprite.ts";
 import { BIOMES } from "../src/content/biomes.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = (...p) => join(root, ...p);
 const only = process.argv[2];
 const FONT_CSS =
-  "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=block";
+  "https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Instrument+Serif:ital@1&display=block";
 
 async function save(path, data) {
   await mkdir(dirname(path), { recursive: true });
@@ -75,18 +75,18 @@ function ogHtml({ eyebrow, title, tagline, tint = TERRA.folha, mood = "idle", ph
   const size = title.length > 34 ? 82 : title.length > 22 ? 96 : 118;
   return `<!doctype html><html><head><link rel="stylesheet" href="${FONT_CSS}"><style>
   *{box-sizing:border-box;margin:0}
-  body{width:1200px;height:630px;overflow:hidden;background:${TERRA.papel};color:${TERRA.floresta};font-family:"Inter Tight",sans-serif;display:grid;grid-template-columns:1fr 430px}
+  body{width:1200px;height:630px;overflow:hidden;background:${TERRA.papel};color:${TERRA.floresta};font-family:"Arimo",sans-serif;display:grid;grid-template-columns:1fr 430px}
   .l{padding:58px 40px 52px 70px;display:flex;flex-direction:column}
-  .word{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:700;letter-spacing:-.045em}
-  .eye{margin-top:auto;font-family:"IBM Plex Mono";font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:${TERRA.folha}}
-  h1{margin-top:14px;font-weight:700;font-size:${size}px;line-height:.95;letter-spacing:-.045em}
+  .word{display:flex;align-items:center;gap:14px;font-size:40px;font-weight:400;letter-spacing:-.04em}
+  .eye{margin-top:auto;font-family:"Arimo";font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:${TERRA.folha}}
+  h1{margin-top:14px;font-weight:400;font-size:${size}px;line-height:.95;letter-spacing:-.045em}
   p.t{margin-top:20px;font-size:27px;line-height:1.3;color:#596A54;max-width:640px}
   .r{position:relative;background:${tint};display:grid;place-items:end center;overflow:hidden}
   .r img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .r .cat{position:relative;margin-bottom:-6px}
   .px{position:absolute;width:22px;height:22px;background:${TERRA.broto}}
   </style></head><body><div class="l">
-  <div class="word">${markSvg({}, 46)}<span>gato<span style="color:${TERRA.folha}">terra</span></span></div>
+  <div class="word">${markSvg({}, 46)}<span>gato<span style="color:${TERRA.folha};font-family:'Instrument Serif';font-style:italic;font-size:1.08em;letter-spacing:-.01em">terra</span></span></div>
   <div class="eye">${esc(eyebrow)}</div>
   <h1>${esc(title)}</h1>
   ${tagline ? `<p class="t">${esc(tagline)}</p>` : ""}
@@ -115,9 +115,8 @@ if (!only || only === "icons") {
   await save(out("src/app/apple-icon.png"), await renderSvg(page, markSvg({ radius: 0 }, 180), 180));
   await save(out("public/icons/icon-192.png"), await renderSvg(page, markSvg({}, 192), 192));
   await save(out("public/icons/icon-512.png"), await renderSvg(page, markSvg({}, 512), 512));
-  // Maskable: full-bleed tile; the head shrinks into the 80% safe zone.
-  const head = markSvg({ background: false, ink: TERRA.papel }, 64).replace(/^<svg[^>]*>|<\/svg>$/g, "");
-  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="${TERRA.floresta}"/><path d="M0 52 C11 47 18 48.5 25 51 C35 46.5 47 45 64 50 V64 H0Z" fill="${TERRA.brotoDark}"/><path d="M0 56 C12 52 23 53 33 55.5 C43 52.5 54 52.5 64 54.5 V64 H0Z" fill="${TERRA.broto}"/><g transform="translate(9.6 6) scale(.7)">${head}</g></svg>`;
+  // Maskable: full-bleed tile; the figure shrinks into the 80% safe zone.
+  const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512"><rect width="64" height="64" fill="${TERRA.floresta}"/><g transform="translate(10 9.5) scale(0.37)">${markFigure({ ink: TERRA.papel, cut: TERRA.floresta, leaf: TERRA.broto, id: "mk" })}</g></svg>`;
   await save(out("public/icons/maskable-512.png"), await renderSvg(page, maskable, 512));
 }
 

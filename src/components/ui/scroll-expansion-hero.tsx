@@ -220,7 +220,7 @@ export default function ScrollExpandMedia({
               <span className="block" style={{ transform: `translateX(-${drift}vw)` }}>
                 {titleStart}
               </span>
-              <span className="block text-broto" style={{ transform: `translateX(${drift}vw)` }}>
+              <span className="accent block text-broto" style={{ transform: `translateX(${drift}vw)` }}>
                 {titleEnd}
               </span>
             </h1>

@@ -6,6 +6,8 @@ import { LiveFocos } from "@/components/home/live-focos";
 import { BeforeAfter } from "@/components/terra/before-after";
 import { BrazilMap } from "@/components/terra/brazil-map";
 import { DomainCard } from "@/components/terra/domain-card";
+import { ExperienceCarousel } from "@/components/terra/experience-carousel";
+import { NightCall } from "@/components/terra/night-call";
 import { BiomeCard } from "@/components/terra/biome-card";
 import { IndicatorCard } from "@/components/terra/indicator-card";
 import { PixelLeaf } from "@/components/terra/pixel-leaf";
@@ -37,7 +39,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[84rem] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
           <div>
             <p className="meta text-folha">Comece pelo seu lugar</p>
-            <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4.2rem)]">Qual é a história do chão que você pisa?</h2>
+            <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4.2rem)]">Qual é a história do <span className="accent">chão</span> que você pisa?</h2>
           </div>
           <div>
             <HeroSearch />
@@ -47,7 +49,7 @@ export default function Home() {
         <div className="mx-auto mt-16 max-w-[84rem]">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="indicadores" className="display text-[clamp(2rem,4.4vw,3.4rem)]">
-              O que já foi medido.
+              O que já foi <span className="accent">medido</span>.
             </h2>
             <p className="max-w-md text-muted-foreground">Cada sistema mede de um jeito. Por isso os números abaixo não se somam nem se comparam entre si.</p>
           </div>
@@ -82,7 +84,7 @@ export default function Home() {
       <section aria-labelledby="agora" className="mx-auto mt-24 max-w-[88rem] px-4 sm:mt-32 sm:px-6">
         <p className="meta text-brasa">Ao vivo · INPE</p>
         <h2 id="agora" className="display mt-2 max-w-3xl text-[clamp(2rem,4.4vw,3.4rem)]">
-          O fogo deixa sinais que podem ser observados do espaço.
+          O fogo deixa sinais que podem ser observados <span className="accent">do espaço</span>.
         </h2>
         <div className="mt-10">
           <LiveFocos />
@@ -95,7 +97,7 @@ export default function Home() {
           <div>
             <p className="meta text-folha">Territórios</p>
             <h2 id="biomas" className="display mt-2 text-[clamp(2rem,4.4vw,3.4rem)]">
-              Seis biomas. Muitas formas de vida.
+              Seis biomas. Muitas formas <span className="accent">de vida</span>.
             </h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
               Cada território tem uma memória própria. Nem todo bioma é floresta: campos, savanas e áreas úmidas também são vegetação nativa.
@@ -125,7 +127,7 @@ export default function Home() {
           <PixelLeaf tone="broto" className="pointer-events-none absolute -right-6 -bottom-4 h-56 w-72 opacity-25" />
           <p className="meta text-broto">Memória</p>
           <h2 id="tempo" className="display mt-3 max-w-3xl text-[clamp(2.2rem,5vw,4rem)]">
-            Uma média histórica, não um acontecimento neste segundo.
+            Uma média histórica, não um acontecimento <span className="accent">neste segundo</span>.
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-papel/85">
             Em 2025, o Brasil perdeu em média 2.698 hectares de vegetação nativa por dia, segundo o MapBiomas. O Relógio da Floresta transforma essa média em tempo que passa, com a fórmula à vista.
@@ -144,11 +146,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Every live experience, one open at a time. */}
+      <section aria-labelledby="experiencias" className="mx-auto mt-24 max-w-[88rem] px-4 sm:mt-32 sm:px-6">
+        <p className="meta text-folha">Oito experiências</p>
+        <h2 id="experiencias" className="display mt-2 mb-8 max-w-3xl text-[clamp(2rem,4.4vw,3.4rem)]">
+          Comece por uma <span className="accent">pergunta</span>.
+        </h2>
+        <ExperienceCarousel />
+      </section>
+
       {/* The five domains. */}
       <section aria-labelledby="dominios" className="mx-auto mt-24 max-w-[88rem] px-4 sm:mt-32 sm:px-6">
         <p className="meta text-folha">O observatório</p>
         <h2 id="dominios" className="display mt-2 text-[clamp(2rem,4.4vw,3.4rem)]">
-          Cinco jeitos de ler a paisagem.
+          Cinco jeitos de ler <span className="accent">a paisagem</span>.
         </h2>
         <div className="mt-10 grid gap-5 lg:grid-cols-6">
           {DOMAINS.map((d, i) => (
@@ -183,6 +194,8 @@ export default function Home() {
           </a>
         </div>
       </section>
+
+      <NightCall />
     </>
   );
 }
