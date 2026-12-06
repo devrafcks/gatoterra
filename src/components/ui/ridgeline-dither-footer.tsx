@@ -246,16 +246,10 @@ const RDF_CSS = `
 }
 .rdf-frame {
   position: relative; display: grid; grid-template-rows: auto auto auto minmax(var(--rdf-scene-min), 1fr);
-  width: 100%; max-width: var(--rdf-max); margin: 0 auto;
+  width: 100%;
 }
-.rdf-frame::before, .rdf-frame::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 1px; z-index: 3; pointer-events: none;
-  background: var(--rdf-line); transform: scaleY(0); transform-origin: 50% 0;
-  transition: transform 1.4s cubic-bezier(.2,.7,.1,1);
-}
-.rdf-frame::before { left: 0; }
-.rdf-frame::after { right: 0; transition-delay: .08s; }
-.rdf-in .rdf-frame::before, .rdf-in .rdf-frame::after { transform: scaleY(1); }
+/* Content rows stay centred at the max width; the hills below run full bleed. */
+.rdf-top, .rdf-extra, .rdf-bar { width: 100%; max-width: var(--rdf-max); margin-inline: auto; box-sizing: border-box; }
 
 .rdf-r {
   opacity: 0; transform: translateY(12px); filter: blur(5px);
