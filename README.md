@@ -26,7 +26,28 @@
 
 ## O que é
 
-O Gatoterra transforma dados públicos sobre o meio ambiente brasileiro em experiências que qualquer pessoa entende, sem perder o rigor de quem produziu o dado. Cada número mostra fonte, período, unidade e o que ele **não** diz. O site é estático: as consultas saem do navegador direto para INPE, IBGE, Open-Meteo e GBIF. Não há conta, servidor de dados, anúncios nem rastreamento, e o site nunca pede a sua localização.
+O Gatoterra transforma dados públicos sobre o meio ambiente brasileiro em experiências que qualquer pessoa entende, sem perder o rigor de quem produziu o dado. Cada número mostra fonte, período, unidade e o que ele **não** diz. O site é estático: as consultas saem do navegador direto para INPE (Queimadas e TerraBrasilis), IBGE, Open-Meteo, NASA e GBIF; as séries históricas longas são agregadas por um script e publicadas como JSON. Não há conta, servidor de dados, anúncios nem rastreamento, e o site nunca pede a sua localização.
+
+## Telas
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/prints/inicio.jpg" alt="Página inicial do Gatoterra" /><br /><sub><b>Início</b> · focos de agora e por onde começar</sub></td>
+    <td width="50%"><img src="docs/prints/panorama-do-fogo.jpg" alt="Panorama do Fogo" /><br /><sub><b>Panorama do Fogo</b> · duas semanas de focos em um painel</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/prints/alertas-deter.jpg" alt="Alertas de desmatamento DETER" /><br /><sub><b>Alertas</b> · DETER na Amazônia e no Cerrado</sub></td>
+    <td><img src="docs/prints/memoria-da-terra.jpg" alt="Memória da Terra" /><br /><sub><b>Memória da Terra</b> · PRODES por bioma, estado e município</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/prints/historico-do-fogo.jpg" alt="Histórico do fogo" /><br /><sub><b>Histórico do fogo</b> · satélite de referência desde 2003</sub></td>
+    <td><img src="docs/prints/agua.jpg" alt="Água que permanece" /><br /><sub><b>Água que permanece</b> · vazão do rio contra as décadas</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/prints/florestas-fragmentadas.jpg" alt="Florestas fragmentadas" /><br /><sub><b>Florestas fragmentadas</b> · fragmentos no mapa PRODES</sub></td>
+    <td><img src="docs/prints/arquivo-de-cicatrizes.jpg" alt="Arquivo de Cicatrizes" /><br /><sub><b>Arquivo de Cicatrizes</b> · estudos de caso com fontes primárias</sub></td>
+  </tr>
+</table>
 
 ## Experiências
 
@@ -34,15 +55,24 @@ O Gatoterra transforma dados públicos sobre o meio ambiente brasileiro em exper
 | --- | --- | --- | --- |
 | Monitor | Terra em Chamas | Onde há focos de calor agora? | INPE, Programa Queimadas (CSV diário) |
 | Monitor | Para Onde Vai a Fumaça? | Como está o ar de um município? | Open-Meteo (modelo CAMS) |
+| Monitor | Panorama do Fogo | Como foram as últimas duas semanas? | INPE, Programa Queimadas |
+| Monitor | Alertas de desmatamento | Onde o DETER alertou nos últimos meses? | INPE TerraBrasilis (DETER, WFS e WMS) |
+| Monitor | Histórico do fogo | Como o fogo variou desde 2003? | INPE, satélite de referência (séries anuais) |
 | Memória | O Que Já Foi Verde | Como era esta paisagem? | NASA GIBS (MODIS Terra) |
 | Memória | Relógio da Floresta | Quanto se perde por segundo, na média? | MapBiomas Alerta, INPE PRODES |
+| Memória | Memória da Terra | Quanto cada bioma, estado e município perdeu? | INPE PRODES (painel oficial) |
+| Memória | Arquivo de Cicatrizes | O que aconteceu em casos marcantes? | INPE Queimadas, DETER, NASA GIBS |
 | Territórios | Os seis mundos do Brasil | Como é cada bioma? | IBGE, MapBiomas, INPE |
 | Territórios | Meu Território | Qual é a história ambiental do meu município? | IBGE, INPE, Open-Meteo |
 | Territórios | A Dimensão da Perda | Quanto é um milhão de hectares? | MapBiomas, INPE, IBGE |
+| Territórios | Água que permanece | O rio do meu município está mais seco? | Open-Meteo Flood API (GloFAS), desde 1997 |
 | Vida | Habitantes Esquecidos | Quem vive perto de mim? | GBIF |
+| Vida | A Natureza Resiste | O verde volta ao longo dos anos? | NASA MODIS NDVI (ORNL DAAC) |
+| Vida | Florestas fragmentadas | Em quantos pedaços está a floresta? | INPE PRODES (mapa de cobertura, WMS) |
 | Ciência | Metodologia, Fontes e Glossário | Como sabemos o que sabemos? | Todas |
+| Ciência | Laboratório de Dados | Posso refazer as tabelas? | CSV e JSON com proveniência |
 
-Módulos marcados como "em preparação" (alertas, histórico do fogo, cobertura, água, regeneração, fragmentação, laboratório) aparecem no menu, mas só ganham link quando têm fonte, período, método, estado de erro e alternativa acessível.
+Todas as experiências estão prontas: cada uma tem fonte, período, método, estado de erro e alternativa acessível.
 
 ## Contrato científico
 
@@ -58,7 +88,7 @@ Detalhes em `/ciencia/metodologia/`.
 
 Uma floresta que se abre. A página inicial começa numa paisagem parada sob névoa; ao rolar, uma janela de mata viva cresce até tomar a tela. O conteúdo fica em folhas de papel arredondadas sobre uma moldura verde-noite, e cada página abre com uma fotografia de floresta sob um véu verde.
 
-- **Tipografia:** Inter Tight em pesos altos e espaçamento apertado para títulos e números, a mesma família para o texto, IBM Plex Mono só para fonte, período e unidade.
+- **Tipografia:** Arimo para títulos, texto e números (algarismos tabulares), com um acento em Instrument Serif itálico.
 - **Cor:** Floresta `#263E2B`, Folha `#365B3E`, Musgo `#78936C`, Broto `#8FBF6A` e Papel `#F2F3E9`. Brasa `#A44D32` fica reservada para fogo e perda, Água `#2F6382` para ar e água, e nunca são o único sinal. Só tema claro, com contraste AA.
 - **Ação:** pílula em degradê de broto com ponta redonda de seta; pílula escura como ação secundária.
 - **Rodapé:** uma serra pontilhada (dither ordenado) em seis cristas verdes, com névoa que se move, abre com o ponteiro e mostra a altitude da crista; o gato guardião fica de pé sobre ela.
@@ -96,9 +126,10 @@ Abra http://localhost:3000.
 | `npm run typecheck` | Gera tipos de rota e roda `tsc` |
 | `npm test` | Testes de unidades, CSV, INPE e IBGE |
 | `npm run data` | Regenera o índice de municípios e o desenho do Brasil e dos biomas |
+| `npm run history` | Agrega o histórico do fogo (2003 em diante), o PRODES e os alertas dos casos em `public/data/` |
 | `npm run assets` | Renderiza favicon, ícones e cartões Open Graph |
 
-`npm run assets` usa o Microsoft Edge ou o Google Chrome instalado (via `playwright-core`, sem baixar navegador). `scripts/fetch-media.mjs` baixa os pares de imagens da NASA GIBS.
+`npm run assets` usa o Microsoft Edge ou o Google Chrome instalado (via `playwright-core`, sem baixar navegador). `scripts/fetch-media.mjs` baixa os pares de imagens da NASA GIBS. `node scripts/screenshots.mjs <url>` refaz as telas deste README em `docs/prints/`.
 
 Não há variáveis de ambiente. A URL canônica (`https://gatoterra.vercel.app`) e a data de revisão dos dados ficam em `src/lib/site.ts`.
 
@@ -115,7 +146,7 @@ src/
   components/mascot/    sprite SVG do gato guardião
   lib/                  http, INPE, IBGE, Open-Meteo, GBIF, unidades, CSV
 public/
-  data/                 índice dos 5.571 municípios
+  data/                 índice dos 5.571 municípios, histórico do fogo, PRODES e casos
   media/                pares de satélite, fotos e vídeo de floresta
   og/  brand/  icons/   rasters gerados
 scripts/                dados, mídia e assets

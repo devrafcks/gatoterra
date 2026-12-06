@@ -1,8 +1,8 @@
 /**
  * The five domains and their experiences. A module is "pronto" only when it
  * has source, period, method, error state and an accessible alternative (the
- * launch gate of the product guide); the rest are listed as "em preparação"
- * and are not linked.
+ * launch gate of the product guide). Every module listed today meets it; a
+ * module marked "em preparação" would be listed without a link.
  */
 
 export type DomainSlug = "monitor" | "memoria" | "territorios" | "vida" | "ciencia";
@@ -94,20 +94,20 @@ export const MODULES: Module[] = [
     slug: "alertas",
     domain: "monitor",
     title: "Alertas de desmatamento",
-    tagline: "Alterações recentes da cobertura, sem confundir alerta com taxa anual.",
+    tagline: "Alertas DETER recentes na Amazônia e no Cerrado, sem confundir alerta com taxa anual.",
     line: "Evidências para investigar, não veredictos.",
     href: "/monitor/alertas/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["deter", "alertas"],
   },
   {
     slug: "historico-fogo",
     domain: "monitor",
     title: "Histórico do fogo",
-    tagline: "A extensão mapeada como queimada, ano a ano.",
+    tagline: "Focos do satélite de referência, ano a ano, desde 2003.",
     line: "O fogo passa. Suas marcas permanecem na paisagem.",
     href: "/monitor/historico-fogo/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["area queimada", "cicatrizes"],
   },
   {
@@ -134,10 +134,10 @@ export const MODULES: Module[] = [
     slug: "cobertura",
     domain: "memoria",
     title: "Memória da Terra",
-    tagline: "Cobertura e uso da terra de 1985 até hoje.",
+    tagline: "O desmatamento mapeado pelo PRODES em cada bioma, ano a ano.",
     line: "O tempo não apaga todas as marcas.",
     href: "/memoria/cobertura/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["mapbiomas", "cobertura"],
   },
   {
@@ -147,7 +147,7 @@ export const MODULES: Module[] = [
     tagline: "Estudos de caso documentados, com fontes primárias.",
     line: "O território guarda vestígios.",
     href: "/memoria/arquivo/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["casos", "arquivo"],
   },
   {
@@ -184,10 +184,10 @@ export const MODULES: Module[] = [
     slug: "agua",
     domain: "territorios",
     title: "Água que permanece",
-    tagline: "Rios, lagos e áreas úmidas ao longo dos anos.",
+    tagline: "A vazão dos rios de um município, comparada com as décadas anteriores.",
     line: "A água também escreve a história das paisagens.",
     href: "/territorios/agua/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["agua", "rios"],
   },
   {
@@ -207,17 +207,17 @@ export const MODULES: Module[] = [
     tagline: "Vegetação que volta, sem confundir com restauração completa.",
     line: "A vegetação pode voltar.",
     href: "/vida/regeneracao/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["regeneração", "vegetação secundária"],
   },
   {
     slug: "fragmentacao",
     domain: "vida",
     title: "Florestas fragmentadas",
-    tagline: "Quanto resta e como o que resta está conectado.",
+    tagline: "Quanto resta de floresta num recorte do mapa, e em quantos pedaços.",
     line: "O que resta importa.",
     href: "/vida/fragmentacao/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["fragmentos", "borda"],
   },
   {
@@ -257,7 +257,7 @@ export const MODULES: Module[] = [
     tagline: "Tabelas reproduzíveis com proveniência.",
     line: "Dados que você consegue refazer.",
     href: "/ciencia/laboratorio/",
-    status: "em preparação",
+    status: "pronto",
     keywords: ["dados", "csv"],
   },
 ];

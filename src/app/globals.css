@@ -402,3 +402,10 @@
     animation-delay: var(--delay, 0s);
   }
 }
+
+/* The SeeB widget always adds .seeb-font-active to <html>, which forces its
+   own font on body for every visitor. Point its variable at ours instead.
+   Unlayered and doubled so it beats the widget's :root rule. */
+:root:root {
+  --fonte-principal: var(--font-arimo), "Helvetica Neue", Helvetica, Arial;
+}

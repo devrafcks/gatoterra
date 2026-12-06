@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "data": "node scripts/fetch-data.mjs",
-    "assets": "node scripts/generate-assets.mjs"
+    "assets": "node scripts/generate-assets.mjs",
+    "history": "node scripts/fetch-history.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

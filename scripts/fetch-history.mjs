@@ -4,8 +4,8 @@
  *
  *   fogo-historico.json  INPE Programa Queimadas, reference-satellite detections
  *                        2003 → last full year, by month, state, biome and case
- *   prodes.json          INPE PRODES yearly deforestation by biome and state,
- *                        plus the accumulated baseline layer of each biome
+ *   prodes.json          INPE PRODES increments by biome, state, protected area
+ *   prodes-municipios.json  the same, per municipality (loaded on demand)
  *   deter-casos.json     INPE DETER alert area per year in the case municipalities
  *
  *   npm run history
@@ -109,63 +109,61 @@ async function fire() {
   save("fogo-historico.json", out);
 }
 
-async function wfsAll(typeName, props) {
-  const rows = [];
-  const page = 50000;
-  for (let start = 0; ; start += page) {
-    const q = new URLSearchParams({
-      service: "WFS", version: "2.0.0", request: "GetFeature", typeName, outputFormat: "application/json",
-      propertyName: props.join(","), count: String(page), startIndex: String(start), sortBy: props[0],
-    });
-    const json = await (await get(`${WFS}?${q}`)).json();
-    for (const f of json.features) rows.push(f.properties);
-    process.stdout.write(`\r${typeName} ${rows.length}   `);
-    if (json.features.length < page) break;
-  }
-  process.stdout.write("\n");
-  return rows;
-}
-
+/**
+ * PRODES increments as the official TerraBrasilis dashboard publishes them
+ * (static JSON per biome): area per period, by state, municipality,
+ * conservation unit and indigenous land. Summing WFS polygons is not used:
+ * the dashboard files are INPE's own aggregation.
+ */
+const DASH = "https://terrabrasilis.dpi.inpe.br/app/prodes/dashboard/deforestation/files/";
 const PRODES = [
-  { biome: "Amazônia", yearly: "prodes-amazon-nb:yearly_deforestation_biome", base: "prodes-amazon-nb:accumulated_deforestation_2007_biome" },
-  { biome: "Cerrado", yearly: "prodes-cerrado-nb:yearly_deforestation", base: "prodes-cerrado-nb:accumulated_deforestation_2000" },
-  { biome: "Caatinga", yearly: "prodes-caatinga-nb:yearly_deforestation", base: "prodes-caatinga-nb:accumulated_deforestation_2000" },
-  { biome: "Mata Atlântica", yearly: "prodes-mata-atlantica-nb:yearly_deforestation", base: "prodes-mata-atlantica-nb:accumulated_deforestation_2000" },
-  { biome: "Pantanal", yearly: "prodes-pantanal-nb:yearly_deforestation", base: "prodes-pantanal-nb:accumulated_deforestation_2000" },
-  { biome: "Pampa", yearly: "prodes-pampa-nb:yearly_deforestation", base: "prodes-pampa-nb:accumulated_deforestation_2000" },
+  { biome: "Amazônia", slug: "amazonia", file: "prodes_amazon" },
+  { biome: "Cerrado", slug: "cerrado", file: "prodes_cerrado" },
+  { biome: "Caatinga", slug: "caatinga", file: "prodes_caatinga" },
+  { biome: "Mata Atlântica", slug: "mata-atlantica", file: "prodes_mata_atlantica" },
+  { biome: "Pantanal", slug: "pantanal", file: "prodes_pantanal" },
+  { biome: "Pampa", slug: "pampa", file: "prodes_pampa" },
 ];
 
 async function prodes() {
-  const out = { source: "https://terrabrasilis.dpi.inpe.br/", generatedAt: new Date().toISOString(), biomes: [] };
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const out = { source: `${DASH}data/`, generatedAt: new Date().toISOString(), biomes: [] };
+  const mun = { source: `${DASH}data/`, generatedAt: out.generatedAt, biomes: {} };
   for (const p of PRODES) {
-    const rows = await wfsAll(p.yearly, ["year", "state", "area_km"]);
-    const byYear = {};
-    const byState = {};
-    for (const r of rows) {
-      const y = Number(r.year);
-      const a = Number(r.area_km);
-      if (!Number.isFinite(y) || !Number.isFinite(a)) continue;
-      byYear[y] = (byYear[y] ?? 0) + a;
-      const s = String(r.state ?? "").trim().toUpperCase();
-      if (s) (byState[s] ??= {})[y] = (byState[s][y] ?? 0) + a;
-    }
-    let baseKm2 = null;
-    let baseYear = null;
-    try {
-      const base = await wfsAll(p.base, ["area_km"]);
-      baseKm2 = base.reduce((s, r) => s + (Number(r.area_km) || 0), 0);
-      baseYear = Number(p.base.match(/(\d{4})/)[1]);
-    } catch (err) {
-      console.log("no base for", p.biome, err.message);
-    }
-    const round = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v * 10) / 10]));
-    out.biomes.push({
-      biome: p.biome, layer: p.yearly, baseLayer: p.base, baseYear, baseKm2: baseKm2 === null ? null : Math.round(baseKm2),
-      byYear: round(byYear), byState: Object.fromEntries(Object.entries(byState).map(([k, v]) => [k, round(v)])),
+    const data = await (await get(`${DASH}data/${p.file}.json`)).json();
+    const names = await (await get(`${DASH}config/loinames/${p.file}.json`)).json();
+    const lookup = {};
+    for (const l of names.lois) for (const n of l.loinames) lookup[`${l.gid}:${n.gid}`] = n;
+    const periods = data.periods
+      .map((per) => ({ from: per.startDate.year, to: per.endDate.year, features: per.features }))
+      .sort((a, b) => a.to - b.to || a.from - b.from);
+    const bio = { biome: p.biome, slug: p.slug, periods: [], uf: {}, ucKm2: [], tiKm2: [] };
+    const munAreas = {};
+    periods.forEach((per, i) => {
+      let total = 0, uc = 0, ti = 0;
+      for (const f of per.features) {
+        const a = f.areas.reduce((s, x) => s + x.area, 0);
+        if (f.loi === 1) {
+          total += a;
+          const name = lookup[`1:${f.loiname}`]?.loiname ?? String(f.loiname);
+          (bio.uf[name] ??= Array(periods.length).fill(0))[i] += a;
+        } else if (f.loi === 2) {
+          const code = lookup[`2:${f.loiname}`]?.codibge;
+          if (code) (munAreas[code] ??= Array(periods.length).fill(0))[i] += a;
+        } else if (f.loi === 3) uc += a;
+        else if (f.loi === 4) ti += a;
+      }
+      bio.periods.push({ from: per.from, to: per.to, km2: r1(total) });
+      bio.ucKm2.push(r1(uc));
+      bio.tiKm2.push(r1(ti));
     });
-    console.log(p.biome, Object.keys(byYear).length, "anos");
+    for (const k of Object.keys(bio.uf)) bio.uf[k] = bio.uf[k].map(r1);
+    mun.biomes[p.slug] = { periods: bio.periods.map((x) => [x.from, x.to]), areas: Object.fromEntries(Object.entries(munAreas).map(([k, v]) => [k, v.map((x) => Math.round(x * 100) / 100)])) };
+    out.biomes.push(bio);
+    console.log(p.biome, bio.periods.length, "períodos", Object.keys(munAreas).length, "municípios");
   }
   save("prodes.json", out);
+  save("prodes-municipios.json", mun);
 }
 
 async function deter() {

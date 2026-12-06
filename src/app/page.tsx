@@ -89,6 +89,24 @@ export default function Home() {
         <div className="mt-10">
           <LiveFocos />
         </div>
+        <ul className="mt-10 grid gap-3 md:grid-cols-3">
+          {[
+            { href: "/monitor/panorama/", k: "Painel · 14 dias", t: "Panorama do Fogo", d: "Dias, estados, biomas e a hora em que os satélites enxergam o fogo.", tone: "bg-brasa-soft" },
+            { href: "/monitor/alertas/", k: "DETER · ao vivo", t: "Alertas de desmatamento", d: "Onde a cobertura mudou nas últimas semanas, na Amazônia e no Cerrado.", tone: "bg-floresta-2 text-papel" },
+            { href: "/monitor/historico-fogo/", k: "INPE · desde 2003", t: "Histórico do fogo", d: "Mais de vinte anos de focos, por bioma, por estado e mês a mês.", tone: "bg-[#e3eccf]" },
+          ].map((c) => (
+            <li key={c.href}>
+              <Link href={c.href} className={`group flex h-full flex-col rounded-[1.4rem] p-6 transition-transform hover:-translate-y-0.5 ${c.tone}`}>
+                <span className="meta text-[0.66rem] opacity-75">{c.k}</span>
+                <span className="mt-3 text-[1.7rem] leading-tight">{c.t}</span>
+                <span className="mt-2 text-sm leading-relaxed opacity-80">{c.d}</span>
+                <span className="mt-auto flex items-center gap-1 pt-6 text-sm font-medium">
+                  Abrir <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Six biomes. */}
@@ -148,7 +166,7 @@ export default function Home() {
 
       {/* Every live experience, one open at a time. */}
       <section aria-labelledby="experiencias" className="mx-auto mt-24 max-w-[88rem] px-4 sm:mt-32 sm:px-6">
-        <p className="meta text-folha">Oito experiências</p>
+        <p className="meta text-folha">Por onde começar</p>
         <h2 id="experiencias" className="display mt-2 mb-8 max-w-3xl text-[clamp(2rem,4.4vw,3.4rem)]">
           Comece por uma <span className="accent">pergunta</span>.
         </h2>
